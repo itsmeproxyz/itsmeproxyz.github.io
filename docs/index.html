@@ -48,8 +48,10 @@
           <li class="nav-item"><a class="nav-link" href="#home" data-view="home">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#profile" data-view="profile">My Profile</a></li>
           <li class="nav-item"><a class="nav-link" href="#games" data-view="games">My Games</a></li>
-          <!-- Admin login: just a person icon. app.js hides it (d-none) once you're logged in. -->
-          <li class="nav-item d-flex align-items-center">
+          <!-- Account icon. Logged out: opens the login modal.
+               Logged in: app.js (setAdmin) switches it to open the dropdown below
+               with the user name and a Log out button. -->
+          <li class="nav-item dropdown d-flex flex-column flex-md-row align-items-start align-items-md-center">
             <button class="nav-icon-btn" id="btn-login" type="button"
                     data-bs-toggle="modal" data-bs-target="#loginModal"
                     aria-label="Admin login" title="Admin login">
@@ -59,6 +61,14 @@
                 <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
               </svg>
             </button>
+            <ul class="dropdown-menu dropdown-menu-end account-menu">
+              <li class="dropdown-header">
+                <div class="account-name" id="account-name">proxyz</div>
+                <div class="account-role">Admin</div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item" id="btn-logout" type="button">Log out</button></li>
+            </ul>
           </li>
         </ul>
       </div>
@@ -163,7 +173,6 @@
           </div>
           <!-- Admin buttons. app.js shows/hides them with the "d-none" class. -->
           <div class="d-flex flex-wrap gap-2">
-            <button class="btn btn-outline-secondary btn-sm d-none" id="btn-logout" type="button">Log out</button>
             <button class="btn btn-accent d-none" id="btn-add" type="button">+ Add game</button>
           </div>
         </div>

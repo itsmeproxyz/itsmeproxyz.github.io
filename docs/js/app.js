@@ -445,12 +445,33 @@ async function onDeleteClick(button, game) {
 /* =====================================================================
    7. ADMIN LOGIN / LOGOUT
    ===================================================================== */
-/** Turns admin mode on/off: swaps the buttons and redraws the cards. */
+/**
+ * Turns admin mode on/off: shows/hides "+ Add game", switches what the
+ * navbar person icon does, and redraws the cards.
+ *  - logged out: icon opens the login modal
+ *  - logged in:  icon opens the account dropdown (name + Log out)
+ * Bootstrap reads data-bs-toggle at click time, so swapping it is enough.
+ */
 function setAdmin(on) {
   state.isAdmin = on;
   btnAdd.classList.toggle('d-none', !on);
-  btnLogout.classList.toggle('d-none', !on);
-  btnLogin.classList.toggle('d-none', on);
+
+  const dd = bootstrap.Dropdown.getInstance(btnLogin);
+  if (dd) dd.hide();                          // close the menu before switching
+  btnLogin.classList.toggle('is-admin', on);  // red ring = logged in
+  if (on) {
+    btnLogin.setAttribute('data-bs-toggle', 'dropdown');
+    btnLogin.removeAttribute('data-bs-target');
+    btnLogin.setAttribute('aria-expanded', 'false');
+    btnLogin.setAttribute('aria-label', 'Account menu');
+    btnLogin.title = 'Account';
+  } else {
+    btnLogin.setAttribute('data-bs-toggle', 'modal');
+    btnLogin.setAttribute('data-bs-target', '#loginModal');
+    btnLogin.removeAttribute('aria-expanded');
+    btnLogin.setAttribute('aria-label', 'Admin login');
+    btnLogin.title = 'Admin login';
+  }
   renderGames(state.games);   // add or remove Edit/Delete buttons
 }
 

@@ -116,8 +116,31 @@ h1, h2, h3, h4, h5, .navbar-brand {
 }
 .nav-icon-btn:hover { color: #ffffff; border-color: var(--px-accent); background: var(--px-accent); }
 .nav-icon-btn:focus-visible { outline: 2px solid var(--px-accent); outline-offset: 2px; }
+/* Logged in: red ring + red icon so you can tell at a glance */
+.nav-icon-btn.is-admin { color: var(--px-accent-2); border-color: var(--px-accent); }
+.nav-icon-btn.is-admin:hover,
+.nav-icon-btn.is-admin[aria-expanded="true"] { color: #ffffff; background: var(--px-accent); }
 /* In the folded phone menu, line it up with the text links */
 @media (max-width: 767.98px) { .nav-icon-btn { margin: 6px 0 4px 12px; } }
+
+/* Account dropdown (name / divider / Log out) */
+.account-menu {
+  --bs-dropdown-bg: var(--px-panel);
+  --bs-dropdown-border-color: var(--px-line);
+  --bs-dropdown-link-hover-bg: var(--px-accent);
+  --bs-dropdown-link-hover-color: #ffffff;
+  --bs-dropdown-link-active-bg: #b80f1f;
+  min-width: 190px;
+  margin-top: 8px !important;
+}
+.account-menu .account-name {
+  font-family: var(--px-font-display); font-weight: 600;
+  font-size: 16px; color: var(--px-ink);
+}
+.account-menu .account-role { font-size: 13px; color: var(--px-muted); }
+.account-menu .dropdown-item { font-family: var(--px-font-display); font-weight: 600; }
+/* Desktop: the menu hangs below the icon, aligned to its right edge */
+@media (min-width: 768px) { .site-nav .account-menu { top: 100%; right: 0; left: auto; } }
 
 .site-footer {
   border-top: 1px solid var(--px-line);
