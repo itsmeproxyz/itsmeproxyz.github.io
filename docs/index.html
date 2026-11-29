@@ -54,16 +54,18 @@
           <li class="nav-item dropdown d-flex flex-column flex-md-row align-items-start align-items-md-center">
             <button class="nav-icon-btn" id="btn-login" type="button"
                     data-bs-toggle="modal" data-bs-target="#loginModal"
-                    aria-label="Admin login" title="Admin login">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    title="Admin login">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4"/>
                 <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
               </svg>
+              <!-- Text next to the icon. app.js (setAdmin) swaps it to the user name after login. -->
+              <span class="nav-icon-label" id="account-label">Login Admin</span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end account-menu">
               <li class="dropdown-header">
-                <div class="account-name" id="account-name">proxyz</div>
+                <div class="account-name" id="account-name">Proxyz</div>
                 <div class="account-role">Admin</div>
               </li>
               <li><hr class="dropdown-divider"></li>

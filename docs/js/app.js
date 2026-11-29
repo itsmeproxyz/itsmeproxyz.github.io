@@ -47,6 +47,8 @@ const note = document.getElementById('lib-note');
 const btnAdd = document.getElementById('btn-add');
 const btnLogin = document.getElementById('btn-login');
 const btnLogout = document.getElementById('btn-logout');
+const accountLabel = document.getElementById('account-label'); // text next to the navbar person icon
+const ADMIN_NAME = 'Proxyz';                                    // shown on that button after login
 const gameForm = document.getElementById('game-form');
 const loginForm = document.getElementById('login-form');
 const formError = document.getElementById('form-error');
@@ -459,17 +461,17 @@ function setAdmin(on) {
   const dd = bootstrap.Dropdown.getInstance(btnLogin);
   if (dd) dd.hide();                          // close the menu before switching
   btnLogin.classList.toggle('is-admin', on);  // red ring = logged in
+  // Button text: "Login Admin" when logged out, the user name when logged in
+  accountLabel.textContent = on ? ADMIN_NAME : 'Login Admin';
   if (on) {
     btnLogin.setAttribute('data-bs-toggle', 'dropdown');
     btnLogin.removeAttribute('data-bs-target');
     btnLogin.setAttribute('aria-expanded', 'false');
-    btnLogin.setAttribute('aria-label', 'Account menu');
-    btnLogin.title = 'Account';
+    btnLogin.title = 'Account menu';
   } else {
     btnLogin.setAttribute('data-bs-toggle', 'modal');
     btnLogin.setAttribute('data-bs-target', '#loginModal');
     btnLogin.removeAttribute('aria-expanded');
-    btnLogin.setAttribute('aria-label', 'Admin login');
     btnLogin.title = 'Admin login';
   }
   renderGames(state.games);   // add or remove Edit/Delete buttons
